@@ -4,6 +4,8 @@ import { chromium } from 'playwright';
 import fs from 'fs';
 const root = new URL('../', import.meta.url).pathname; // docs/store/
 const out = root + 'play-l10n/';
+// 画像は play-publisher が読む fastlane の置き場所に書き出す
+const fl = new URL('../../../fastlane/metadata/android/', import.meta.url).pathname;
 const data = JSON.parse(fs.readFileSync(out + 'captions.json', 'utf8'));
 const shots = ['1-title', '2-cucumber', '3-eggplant', '4-daikon', '5-result'];
 const b64 = f => fs.readFileSync(f).toString('base64');
@@ -14,7 +16,8 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 // タイトルは「：」「:」で 2 行に分け、各行は途中で改行しない（フランス語の「 :」の前の空白も同じ行に残す）
 const titleHtml = s => { const m = s.match(/^(.*?[：:])\s*(.+)$/); if (!m) return '<div>' + esc(s) + '</div>'; return [m[1], m[2]].map(l => '<div class="ln">' + esc(l) + '</div>').join(''); };
 for (const [loc, d] of Object.entries(data)) {
-  fs.mkdirSync(out + loc, { recursive: true });
+  const dest = fl + loc + '/images/';
+  fs.mkdirSync(dest + 'phoneScreenshots', { recursive: true });
   const dir = d.rtl ? 'rtl' : 'ltr';
   const font = `"${d.font}", "Noto Sans", sans-serif`;
   // スクリーンショット：上にキャプションの帯、下にゲーム画面
@@ -28,7 +31,7 @@ for (const [loc, d] of Object.entries(data)) {
       .shot{display:block;margin:0 auto;height:860px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
     </style><div class="cap" id="cap">${esc(d.captions[i])}</div><img class="shot" src="data:image/png;base64,${img}"></html>`);
     await p.evaluate(async () => { await document.fonts.ready; const c = document.getElementById('cap'); let fs = 76; while (c.scrollHeight > 110 && fs > 52) { fs -= 2; c.style.fontSize = fs + 'px'; } while (c.scrollHeight > 190 && fs > 40) { fs -= 2; c.style.fontSize = fs + 'px'; } });
-    await p.screenshot({ path: out + loc + '/phone-' + (i + 1) + '.png' });
+    await p.screenshot({ path: dest + 'phoneScreenshots/' + (i + 1) + '.png' });
   }
   // フィーチャーグラフィック：ゲーム画面の右上に、Google Play に登録済みのタイトル
   await p.setViewportSize({ width: 1024, height: 500 });
@@ -42,7 +45,7 @@ for (const [loc, d] of Object.entries(data)) {
     .ln{white-space:nowrap}
   </style><div class="bg"></div><div class="veil"></div><div class="t" id="t" dir="${dir}">${titleHtml(d.title)}</div></html>`);
   await p.evaluate(async () => { await document.fonts.ready; const t = document.getElementById('t'); let fs = 56; t.style.fontSize = fs + 'px'; const wide = () => [...t.children].some(l => l.scrollWidth > t.clientWidth + 1); while ((wide() || t.scrollHeight > 150) && fs > 26) { fs -= 2; t.style.fontSize = fs + 'px'; } });
-  await p.screenshot({ path: out + loc + '/feature-graphic.png' });
+  await p.screenshot({ path: dest + 'featureGraphic.png' });
   console.log('done', loc);
 }
 await b.close();
