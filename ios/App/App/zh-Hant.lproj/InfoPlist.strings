@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "切小黃瓜達人";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "此識別碼用於為你顯示更相關的廣告。這款遊戲因為有廣告而能免費遊玩。";

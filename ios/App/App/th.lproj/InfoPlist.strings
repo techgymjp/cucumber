@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "หั่นแตงกวา";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "ใช้ตัวระบุนี้เพื่อแสดงโฆษณาที่ตรงกับคุณมากขึ้น เกมนี้เล่นได้ฟรีเพราะมีโฆษณา";

@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "Tranche Concombre";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Cet identifiant sert à afficher des annonces plus pertinentes. Le jeu est gratuit grâce aux annonces.";

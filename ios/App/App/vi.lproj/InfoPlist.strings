@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "Thái Dưa Leo";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Mã định danh này được dùng để hiển thị quảng cáo phù hợp hơn với bạn. Trò chơi miễn phí nhờ quảng cáo.";

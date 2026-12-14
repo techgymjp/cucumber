@@ -60,7 +60,7 @@ h1 .slice { display: inline-block; animation: spin 3s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .sub { margin: 0 0 14px; font-size: clamp(13px, 2.2vw, 17px); }
 .rules {
-  text-align: left; margin: 0 auto 16px; padding: 10px 14px;
+  text-align: start; margin: 0 auto 16px; padding: 10px 14px;
   background: #eaf3dc; border-radius: 12px;
   font-size: clamp(12px, 2vw, 15px); line-height: 1.7;
 }
@@ -85,7 +85,7 @@ button.secondary { background: #8a8a7a; box-shadow: 0 5px 0 #55554a; font-size: 
 .vegSel { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 12px; }
 .vegBtn {
   display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 6px; align-items: center;
-  font-size: 14px; padding: 5px 10px 5px 7px; border-radius: 14px; text-align: left;
+  font-size: 14px; padding: 5px 10px 5px 7px; border-radius: 14px; text-align: start;
   background: #fff; color: var(--ink); border: 2px solid #cdd9b8; box-shadow: 0 3px 0 #cdd9b8;
 }
 .vegBtn.on { border-color: var(--green); background: #eaf3dc; box-shadow: 0 3px 0 var(--green-dark); }
@@ -100,13 +100,13 @@ button.secondary { background: #8a8a7a; box-shadow: 0 5px 0 #55554a; font-size: 
 .vegSub { font-size: 11px; font-weight: normal; opacity: 0.75; line-height: 1.2; }
 button.next { background: var(--accent); box-shadow: 0 5px 0 #a8701f; }
 .langSel { margin: 8px 0 0; display: flex; gap: 8px; justify-content: center; }
-.langBtn {
-  font-size: 13px; padding: 5px 14px; box-shadow: none;
-  background: transparent; color: var(--green-dark);
-  border: 2px solid var(--green); font-weight: bold;
+.langSel { align-items: center; }
+.langIcon { font-size: 16px; }
+#langSelect {
+  font: inherit; font-size: 14px; font-weight: bold; color: var(--green-dark);
+  background: #fff; border: 2px solid var(--green); border-radius: 999px; padding: 4px 12px;
 }
-.langBtn.on { background: var(--green); color: #fff; }
-.langBtn:active { transform: none; box-shadow: none; }
+#langSelect:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .legal a { color: inherit; padding: 6px 2px; }
 #buildInfo { margin-right: 8px; }
 .card.small { max-width: 460px; }
@@ -155,7 +155,7 @@ button.next { background: var(--accent); box-shadow: 0 5px 0 #a8701f; }
   .vegSwatch { width: 20px; height: 20px; }
   .vegSub { font-size: 10px; }
   #title table.grade { display: none; }
-  .langBtn { font-size: 12px; padding: 3px 12px; }
+  #langSelect { font-size: 12px; padding: 2px 10px; }
   .cont-timer { margin-top: 6px; }
   .card { padding: 10px 18px; border-width: 3px; box-shadow: 0 5px 0 rgba(35, 86, 26, 0.35); }
   h1 { font-size: 24px; margin-bottom: 2px; }

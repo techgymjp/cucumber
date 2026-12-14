@@ -65,7 +65,10 @@
 
   // 表示言語に合わせた文言（js/i18n.js）
   const tr = (key, vars) => I18N.t(key, vars);
-  const fmt = n => n.toLocaleString(I18N.lang === 'ja' ? 'ja-JP' : 'en-US');
+  // 数字は言語ごとの区切り方で、アラビア語でも算用数字（0-9）で出す
+  const fmt = n => { try { return n.toLocaleString(I18N.lang, { numberingSystem: 'latn' }); } catch (e) { return n.toLocaleString('en-US'); } };
+  // 文頭に置く野菜の名前（先頭の文字を大文字にする。大文字のない言語はそのまま）
+  const upFirst = s => s.charAt(0).toLocaleUpperCase(I18N.lang) + s.slice(1);
 
   // Android アプリ（Capacitor）で動いているか
   const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -580,8 +583,9 @@
     // web-only:start
     renderStoreLinks();
     // web-only:end
-    let rules = tr('title.rules', { veg: tr('veg.lc.' + veg.id), ctl: tr(NATIVE ? 'ctl.tc' : 'ctl.kb') });
-    if (veg.press) rules += tr('rule.press', { veg: tr('veg.lc.' + veg.id), why: tr('why.' + veg.id), sec: veg.press / 1000 });
+    const lc = tr('veg.lc.' + veg.id);
+    let rules = tr('title.rules', { veg: lc, vegU: upFirst(lc), ctl: tr(NATIVE ? 'ctl.tc' : 'ctl.kb') });
+    if (veg.press) rules += tr('rule.press', { veg: lc, vegU: upFirst(lc), why: tr('why.' + veg.id), sec: veg.press / 1000 });
     if (veg.mul > 1) rules += tr('rule.mul', { veg: tr('veg.lc.' + veg.id), m: veg.mul });
     document.getElementById('rulesText').innerHTML = rules;
     renderVegSel();
@@ -657,10 +661,10 @@
     slices = [];
     renderTexts();
   }
-  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('langSelect').addEventListener('change', e => {
     initAudio(); sfx.click();
-    I18N.setLang(b.dataset.lang);
-  }));
+    I18N.setLang(e.target.value);
+  });
   I18N.onChange(renderTexts);
 
   document.getElementById('nextBtn').addEventListener('click', () => {

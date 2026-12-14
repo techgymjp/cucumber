@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "Нарежь огурец";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Этот идентификатор используется, чтобы показывать вам более подходящую рекламу. Игра бесплатна благодаря рекламе.";

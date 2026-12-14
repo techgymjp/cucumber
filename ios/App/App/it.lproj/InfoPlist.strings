@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "Affetta Cetrioli";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Questo identificativo serve a mostrarti annunci più pertinenti. Il gioco è gratuito grazie agli annunci.";

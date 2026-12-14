@@ -25,8 +25,14 @@
 
 かたい野菜は、押しているあいだ包丁が沈んでいき、最後まで押し切ると切れます。途中で離すと「浅い！」で切れません。野菜の設定は `js/main.js` の `VEGS` にあります。
 
-## 日本語 / 英語
-端末の言語が日本語なら日本語、それ以外は英語で表示します（`js/i18n.js`）。タイトル画面のボタンで切り替えられ、選んだ言語は端末に保存されます。英語名は **Cucumber Slice Master** です。Android のアプリ名も端末の言語に合わせて切り替わります（`android/app/src/main/res/values/strings.xml` と `values-ja/strings.xml`）。
+## 表示言語（15 言語）
+日本語・英語・スペイン語（中南米）・ポルトガル語（ブラジル）・ドイツ語・フランス語・イタリア語・韓国語・中国語（繁体字）・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語に対応しています。
+
+- 文言：日本語・英語は `js/i18n.js`、ほかの 13 言語は `js/i18n-more.js`。訳がない文言は英語（→日本語）で出ます
+- 端末の言語から選び（例：pt-PT → ポルトガル語、zh-HK → 繁体字）、合う言語がなければ英語。タイトル画面の 🌐 のプルダウンで切り替えられ、選んだ言語は端末に保存されます
+- アラビア語のときは画面全体を右から左（`dir="rtl"`）にします
+- アプリ名：Android は `android/app/src/main/res/values-*/strings.xml`、iOS は `ios/App/App/*.lproj/InfoPlist.strings`（トラッキング確認の説明文も各言語）
+- 英語名は **Cucumber Slice Master**
 
 ## 効果音
 Web Audio API でその場で合成しています（シャキッ＋トン、空振り、神業のキラーン、コンボ、カウントダウン、終了ファンファーレなど）。右上のボタンで ON/OFF できます。
@@ -71,7 +77,8 @@ JET STRIKE（techgymjp/jet-fighter）の iOS 版と同じ構成です。Mac で�
 index.html             画面構成（タイトル・結果・一時停止・延長）
 css/style.css          スタイル
 js/main.js             ゲーム本体（描画・効果音・得点・シェア・アプリ用の処理）
-js/i18n.js             日本語 / 英語の文言
+js/i18n.js             日本語 / 英語の文言と、言語の切り替え
+js/i18n-more.js        そのほか 13 言語の文言
 js/ads.js              AdMob 広告（Android アプリのときだけ動く）
 js/ads-config.js       広告モード（ビルド時に生成）
 js/build-info.js       バージョン表示（ビルド時に生成）

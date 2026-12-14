@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "Iris Timun";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Pengenal ini digunakan untuk menampilkan iklan yang lebih relevan. Game ini gratis berkat iklan.";

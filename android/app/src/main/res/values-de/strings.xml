@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 端末の言語が de のときのアプリ名 -->
+    <string name="app_name">Gurken schneiden</string>
+    <string name="title_activity_main">Gurken schneiden</string>
+</resources>

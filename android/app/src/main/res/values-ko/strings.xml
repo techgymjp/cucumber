@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 端末の言語が ko のときのアプリ名 -->
+    <string name="app_name">오이 썰기 달인</string>
+    <string name="title_activity_main">오이 썰기 달인</string>
+</resources>

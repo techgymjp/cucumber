@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "تقطيع الخيار";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "يُستخدم هذا المعرّف لعرض إعلانات أكثر ملاءمة لك. اللعبة مجانية بفضل الإعلانات.";

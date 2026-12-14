@@ -1,0 +1,4 @@
+/* Name shown under the app icon */
+"CFBundleDisplayName" = "오이 썰기 달인";
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "더 관련성 높은 광고를 보여 드리기 위해 사용합니다. 이 게임은 광고 덕분에 무료로 즐길 수 있어요.";
