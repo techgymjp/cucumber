@@ -734,8 +734,8 @@
   }
 
   // ===== シェア =====
-  // シェアには techgym.jp の紹介記事の URL を付ける
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-cucumber/';
+  // シェアには Web 版ゲーム（GitHub Pages）の URL を付ける
+  const SHARE_URL = 'https://techgymjp.github.io/cucumber/';
   function shareUrl() {
     return SHARE_URL;
   }

@@ -2,6 +2,10 @@
 
 きゅうりの輪切りをモチーフにしたゲームです。Web 版（`index.html` をブラウザで開くだけで遊べる）と、Capacitor で包んだ Android アプリ版があります。
 
+Web 版：https://techgymjp.github.io/cucumber/（GitHub Pages。`.github/workflows/pages.yml` が `npm run build` の `www/` を公開します。初回だけ Settings → Pages → Source で「GitHub Actions」を選びます。以前の Vercel のプロジェクトは、Google Play・AdMob に登録した URL が指しているので残しています）
+
+結果のシェアには Web 版の URL と `#techgym` を付けます（`js/main.js` の `SHARE_URL`、各言語の `share.text`）。
+
 ## 遊び方
 - 制限時間は 30 秒。きゅうりは包丁に向かって自動で流れてきて、だんだん速くなります。
 - クリック / タップ / スペースキーで包丁を振り下ろします。
